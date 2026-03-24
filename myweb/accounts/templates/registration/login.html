@@ -1,0 +1,58 @@
+<!-- templates/registration/login.html -->
+<!-- templates/signup.html -->
+<!DOCTYPE html>
+{% load static %}
+<html>
+<title>Login - VK Cabs</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-orange.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body,h1{font-family:'Poppins',sans-serif}
+body,html{height:100%;background:#0a0a0a}
+body{background-image:url("{% static 'images/img6.png' %}");background-size:cover;background-position:center}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(4px)}
+.page{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;padding:20px}
+.card{background:rgba(10,10,10,0.9);border:1px solid rgba(255,140,0,0.3);border-radius:24px;padding:45px 40px;max-width:400px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,0.5),0 0 60px rgba(255,140,0,0.1);animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards}
+@keyframes popIn{from{opacity:0;transform:scale(0.85) translateY(30px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.home-btn{position:fixed;top:20px;left:20px;z-index:10;background:rgba(255,140,0,0.15);border:1px solid rgba(255,140,0,0.4);color:#ff8c00;padding:10px 18px;border-radius:25px;text-decoration:none;font-size:14px;font-weight:600;transition:all 0.3s;font-family:'Poppins',sans-serif}
+.home-btn:hover{background:rgba(255,140,0,0.25);color:#ff8c00}
+.logo-wrap{text-align:center;margin-bottom:30px}
+.logo-h2{font-family:'Orbitron',sans-serif;font-size:32px;font-weight:700;color:#ff8c00;display:inline}
+.logo-h1{font-family:'Orbitron',sans-serif;font-size:28px;font-weight:700;color:#fff;display:inline}
+.divider{border:none;border-top:1px solid rgba(255,140,0,0.3);margin:18px 0}
+.page-title{text-align:center;color:rgba(255,255,255,0.7);font-size:16px;margin-bottom:25px;letter-spacing:1px}
+.form-p{color:#ccc;font-size:14px;margin-bottom:8px;font-weight:500}
+input[type=text],input[type=password],input[type=email],select{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,140,0,0.25);border-radius:11px;padding:13px 15px;color:#fff;font-size:14px;font-family:'Poppins',sans-serif;transition:all 0.3s;outline:none;margin-bottom:14px}
+input:focus,select:focus{border-color:#ff8c00;background:rgba(255,140,0,0.08);box-shadow:0 0 20px rgba(255,140,0,0.12)}
+label{color:rgba(255,255,255,0.65);font-size:13px;display:block;margin-bottom:6px}
+.submit-btn{width:100%;background:linear-gradient(135deg,#ff8c00,#ff4500);border:none;color:#fff;padding:15px;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:all 0.3s;margin-top:8px;letter-spacing:1px}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,140,0,0.4)}
+p{color:rgba(255,255,255,0.5);font-size:13px;line-height:1.5;margin-bottom:10px}
+</style>
+{% block content %}
+<body>
+<div class="overlay"></div>
+<a href="{% url 'home' %}" class="home-btn"><i class="fa fa-home"></i> Home</a>
+<div class="page">
+  <div class="card">
+    <div class="logo-wrap">
+      <h2 class="logo-h2">VK </h2><h1 class="logo-h1">Cabs</h1>
+    </div>
+    <hr class="divider">
+    <p class="page-title">🔐 Login to your account</p>
+    <form class="w3-center" method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="submit-btn" type="submit">Login &nbsp;<i class="fa fa-arrow-right"></i></button>
+    </form>
+  </div>
+</div>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+<title>VK CABS - Premium Car Rental Maharashtra</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-orange.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;background:#0a0a0a;color:#fff;overflow-x:hidden}
+#particles-bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;border-radius:50%;background:rgba(255,140,0,0.12);animation:float-particle linear infinite}
+@keyframes float-particle{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100px) rotate(720deg);opacity:0}}
+.navbar-vk{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,10,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,140,0,0.3);padding:0 30px;display:flex;align-items:center;justify-content:space-between;height:65px;transition:all 0.3s}
+.navbar-vk.scrolled{box-shadow:0 2px 30px rgba(255,140,0,0.2)}
+.nav-logo{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:700;color:#ff8c00;letter-spacing:2px;text-decoration:none}
+.nav-logo span{color:#fff}
+.nav-links{display:flex;gap:5px;align-items:center}
+.nav-links a{color:#ccc;text-decoration:none;padding:8px 16px;border-radius:20px;font-size:14px;font-weight:500;transition:all 0.3s}
+.nav-links a:hover{color:#ff8c00;background:rgba(255,140,0,0.1)}
+.nav-btn{background:linear-gradient(135deg,#ff8c00,#ff4500)!important;color:#fff!important;border-radius:25px!important;padding:8px 20px!important;font-weight:600!important;box-shadow:0 4px 15px rgba(255,140,0,0.4)}
+.nav-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,140,0,0.5)!important}
+.hamburger{display:none;background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+#hero{min-height:100vh;background:linear-gradient(135deg,#0a0a0a 0%,#1a0a00 50%,#0a0a0a 100%);display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding-top:65px}
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,140,0,0.1) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:pulse-glow 4s ease-in-out infinite}
+@keyframes pulse-glow{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.7}50%{transform:translate(-50%,-50%) scale(1.2);opacity:1}}
+.hero-content{position:relative;z-index:2}
+.hero-badge{display:inline-block;background:rgba(255,140,0,0.15);border:1px solid rgba(255,140,0,0.4);color:#ff8c00;padding:6px 20px;border-radius:20px;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;animation:fadeDown 0.8s ease forwards}
+.hero-title{font-family:'Orbitron',sans-serif;font-size:clamp(40px,8vw,90px);font-weight:700;line-height:1.1;background:linear-gradient(135deg,#fff 0%,#ff8c00 50%,#fff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fadeDown 1s ease 0.2s both}
+.hero-sub{font-size:clamp(15px,2.5vw,20px);color:rgba(255,255,255,0.65);margin:20px 0 40px;font-weight:300;animation:fadeDown 1s ease 0.4s both}
+.hero-btns{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;animation:fadeDown 1s ease 0.6s both}
+.btn-prim{background:linear-gradient(135deg,#ff8c00,#ff4500);color:#fff;border:none;padding:16px 40px;border-radius:50px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 8px 30px rgba(255,140,0,0.4);transition:all 0.3s;letter-spacing:1px;display:inline-block}
+.btn-prim:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 15px 40px rgba(255,140,0,0.5);color:#fff;text-decoration:none}
+.btn-out{background:transparent;color:#ff8c00;border:2px solid #ff8c00;padding:14px 40px;border-radius:50px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;transition:all 0.3s;display:inline-block}
+.btn-out:hover{background:rgba(255,140,0,0.1);transform:translateY(-3px);color:#ff8c00;text-decoration:none}
+.hero-stats{display:flex;gap:50px;justify-content:center;margin-top:60px;flex-wrap:wrap;animation:fadeUp 1s ease 0.8s both}
+.stat-num{font-family:'Orbitron',sans-serif;font-size:32px;font-weight:700;color:#ff8c00}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+.road-wrap{position:absolute;bottom:0;left:0;right:0;height:60px;overflow:hidden;pointer-events:none}
+.road{position:absolute;bottom:0;left:0;right:0;height:35px;background:#111;border-top:2px solid #222}
+.road-dashes{position:absolute;bottom:14px;display:flex;gap:30px;animation:rdash 0.8s linear infinite;white-space:nowrap}
+.dash{display:inline-block;width:50px;height:4px;background:rgba(255,140,0,0.5);flex-shrink:0}
+@keyframes rdash{0%{transform:translateX(0)}100%{transform:translateX(-80px)}}
+.acar{position:absolute;bottom:33px;font-size:38px;animation:carride 14s linear infinite}
+@keyframes carride{0%{left:-60px}100%{left:calc(100% + 60px)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+#team{padding:100px 40px;background:#0f0f0f;position:relative}
+.sec-hd{text-align:center;margin-bottom:70px}
+.sec-tag{display:inline-block;color:#ff8c00;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.sec-title{font-family:'Orbitron',sans-serif;font-size:clamp(26px,4vw,46px);font-weight:700;background:linear-gradient(135deg,#fff,#ff8c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sec-desc{color:rgba(255,255,255,0.45);margin-top:12px;font-size:15px;max-width:580px;margin-left:auto;margin-right:auto}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;max-width:1200px;margin:0 auto}
+.feat-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,140,0,0.12);border-radius:20px;padding:38px 28px;text-align:center;transition:all 0.4s;position:relative;overflow:hidden}
+.feat-card:hover{transform:translateY(-10px);border-color:rgba(255,140,0,0.4);box-shadow:0 20px 60px rgba(255,140,0,0.12)}
+.feat-icon{width:68px;height:68px;border-radius:18px;background:rgba(255,140,0,0.12);display:flex;align-items:center;justify-content:center;margin:0 auto 22px;font-size:28px;color:#ff8c00;transition:all 0.3s}
+.feat-card:hover .feat-icon{transform:scale(1.1) rotate(5deg);background:rgba(255,140,0,0.25)}
+.feat-card h3{font-size:19px;font-weight:600;color:#fff;margin-bottom:10px}
+.feat-card p{color:rgba(255,255,255,0.5);font-size:13px;line-height:1.75}
+#work{padding:100px 40px;background:linear-gradient(135deg,#0a0800,#0f0f0f)}
+.offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:28px;max-width:1100px;margin:0 auto}
+.offer-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,140,0,0.18);border-radius:22px;padding:38px;text-align:center;transition:all 0.4s;cursor:pointer;position:relative;overflow:hidden}
+.offer-card:hover{transform:translateY(-8px);border-color:#ff8c00;box-shadow:0 25px 50px rgba(255,140,0,0.18)}
+.offer-ic{font-size:48px;color:#ff8c00;margin-bottom:18px;display:block}
+.offer-badge{display:inline-block;background:linear-gradient(135deg,#ff8c00,#ff4500);color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.offer-card h3{font-size:19px;font-weight:700;color:#fff;margin-bottom:8px}
+.offer-card p{color:rgba(255,255,255,0.5);font-size:13px;line-height:1.65}
+#pricing{padding:100px 40px;background:#0a0a0a}
+.fleet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:32px;max-width:1200px;margin:0 auto}
+.fleet-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,140,0,0.13);border-radius:22px;overflow:hidden;transition:all 0.4s;position:relative}
+.fleet-card.feat{border-color:#ff8c00;box-shadow:0 0 40px rgba(255,140,0,0.18)}
+.fleet-card.feat .fhdr{background:linear-gradient(135deg,#ff8c00,#ff4500)}
+.pop-badge{position:absolute;top:-1px;right:22px;background:linear-gradient(135deg,#ff8c00,#ff4500);color:#fff;font-size:11px;font-weight:700;padding:6px 14px;border-radius:0 0 10px 10px;letter-spacing:1px;text-transform:uppercase}
+.fleet-card:hover{transform:translateY(-12px);box-shadow:0 30px 60px rgba(255,140,0,0.18);border-color:rgba(255,140,0,0.45)}
+.fhdr{padding:22px;text-align:center;background:rgba(255,140,0,0.07);border-bottom:1px solid rgba(255,140,0,0.13)}
+.fhdr h3{font-family:'Orbitron',sans-serif;font-size:19px;color:#fff;margin-bottom:4px}
+.ftype{font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:2px;text-transform:uppercase}
+.car-img{width:100%;height:175px;object-fit:contain;background:linear-gradient(180deg,rgba(255,140,0,0.05),rgba(0,0,0,0.45));padding:18px;display:block;filter:drop-shadow(0 8px 25px rgba(255,140,0,0.28));transition:transform 0.4s}
+.car-ph{width:100%;height:175px;background:linear-gradient(135deg,rgba(255,140,0,0.05),rgba(0,0,0,0.5));display:flex;align-items:center;justify-content:center;font-size:75px;color:rgba(255,140,0,0.35)}
+.fleet-card:hover .car-img{transform:scale(1.05) translateY(-5px)}
+.fbody{padding:22px}
+.fprice{text-align:center;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.pamt{font-family:'Orbitron',sans-serif;font-size:40px;font-weight:700;color:#ff8c00}
+.punit{font-size:13px;color:rgba(255,255,255,0.38);margin-left:4px}
+.ffeat{list-style:none;margin-bottom:22px}
+.ffeat li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:13px;color:rgba(255,255,255,0.65)}
+.ffeat li .fa{color:#ff8c00;width:16px}
+.fcta{display:block;text-align:center;background:linear-gradient(135deg,#ff8c00,#ff4500);color:#fff;padding:13px;border-radius:11px;font-weight:600;letter-spacing:1px;text-decoration:none;transition:all 0.3s;cursor:pointer;border:none;width:100%;font-size:14px}
+.fcta:hover{opacity:0.88;transform:scale(1.02);color:#fff;text-decoration:none}
+.fcta.out{background:transparent;border:2px solid #ff8c00;color:#ff8c00}
+.fcta.out:hover{background:rgba(255,140,0,0.1);color:#ff8c00}
+#contact{padding:100px 40px;background:linear-gradient(180deg,#0a0a0a,#0f0800)}
+.cont-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;gap:55px}
+.cont-info h2{font-family:'Orbitron',sans-serif;font-size:28px;color:#ff8c00;margin-bottom:18px}
+.cont-info p{color:rgba(255,255,255,0.55);font-size:14px;line-height:1.8;margin-bottom:28px}
+.c-item{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.c-ic{width:43px;height:43px;border-radius:11px;background:rgba(255,140,0,0.13);border:1px solid rgba(255,140,0,0.28);display:flex;align-items:center;justify-content:center;color:#ff8c00;font-size:17px;flex-shrink:0}
+.c-txt{color:rgba(255,255,255,0.65);font-size:13px}
+.c-txt strong{color:#fff;display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+.cform{background:rgba(255,255,255,0.03);border:1px solid rgba(255,140,0,0.13);border-radius:22px;padding:38px}
+.fg{margin-bottom:18px}
+.fg label{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,0.55);margin-bottom:7px;text-transform:uppercase;letter-spacing:1px}
+.fg input,.fg textarea{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,140,0,0.18);border-radius:11px;padding:13px 15px;color:#fff;font-size:14px;font-family:'Poppins',sans-serif;transition:all 0.3s;outline:none}
+.fg input:focus,.fg textarea:focus{border-color:#ff8c00;background:rgba(255,140,0,0.05);box-shadow:0 0 18px rgba(255,140,0,0.1)}
+.fg textarea{height:110px;resize:vertical}
+.chk-lbl{display:flex;align-items:center;gap:9px;cursor:pointer;color:rgba(255,255,255,0.55);font-size:13px}
+.chk-lbl input{width:auto}
+.modal-vk{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);align-items:center;justify-content:center}
+.modal-vk.active{display:flex}
+.modal-box{background:linear-gradient(135deg,#1a1a1a,#0f0f0f);border:1px solid rgba(255,140,0,0.3);border-radius:22px;padding:0;overflow:hidden;max-width:400px;width:90%;animation:mpop 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;box-shadow:0 40px 80px rgba(0,0,0,0.5),0 0 60px rgba(255,140,0,0.12)}
+@keyframes mpop{from{transform:scale(0.7);opacity:0}to{transform:scale(1);opacity:1}}
+.mhdr{background:linear-gradient(135deg,#ff8c00,#ff4500);padding:28px;text-align:center;position:relative}
+.mhdr h1{font-family:'Orbitron',sans-serif;font-size:26px;color:#fff;margin-bottom:4px}
+.mhdr p{color:rgba(255,255,255,0.8);font-size:13px}
+.mclose{position:absolute;top:13px;right:13px;background:rgba(255,255,255,0.2);border:none;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:background 0.2s}
+.mclose:hover{background:rgba(255,255,255,0.3)}
+.mbody{padding:28px;display:flex;flex-direction:column;gap:14px}
+.mrole{display:flex;align-items:center;gap:18px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,140,0,0.18);border-radius:14px;padding:18px;text-decoration:none;color:#fff;transition:all 0.3s;cursor:pointer}
+.mrole:hover{background:rgba(255,140,0,0.08);border-color:#ff8c00;transform:translateX(5px);color:#fff;text-decoration:none}
+.mric{font-size:32px;color:#ff8c00;width:45px;text-align:center;flex-shrink:0}
+.mri h3{font-size:17px;font-weight:600;margin-bottom:3px}
+.mri p{font-size:12px;color:rgba(255,255,255,0.45)}
+.mftr{padding:13px 28px;text-align:center;border-top:1px solid rgba(255,255,255,0.06)}
+.mftr p{color:rgba(255,255,255,0.28);font-size:11px}
+footer{background:#050505;border-top:1px solid rgba(255,140,0,0.13);padding:55px 40px 25px}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:55px;max-width:1100px;margin:0 auto 35px}
+.ft-logo{font-family:'Orbitron',sans-serif;font-size:20px;color:#ff8c00;margin-bottom:13px;display:block}
+.ft-brand p{color:rgba(255,255,255,0.38);font-size:13px;line-height:1.8}
+.soc-links{display:flex;gap:8px;margin-top:18px}
+.soc-btn{width:38px;height:38px;border-radius:9px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.45);text-decoration:none;font-size:15px;transition:all 0.3s}
+.soc-btn:hover{background:rgba(255,140,0,0.13);border-color:#ff8c00;color:#ff8c00}
+.ft-col h4{color:#fff;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+.ft-col ul{list-style:none}
+.ft-col ul li{margin-bottom:9px}
+.ft-col ul li a{color:rgba(255,255,255,0.38);text-decoration:none;font-size:13px;transition:color 0.3s}
+.ft-col ul li a:hover{color:#ff8c00}
+.ft-btm{border-top:1px solid rgba(255,255,255,0.05);padding-top:22px;display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto}
+.ft-btm p{color:rgba(255,255,255,0.25);font-size:12px}
+.backtop{background:rgba(255,140,0,0.13);border:1px solid rgba(255,140,0,0.28);color:#ff8c00;width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all 0.3s}
+.backtop:hover{background:rgba(255,140,0,0.28);color:#ff8c00}
+.reveal{opacity:0;transform:translateY(38px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal.d1{transition-delay:0.1s}.reveal.d2{transition-delay:0.2s}.reveal.d3{transition-delay:0.3s}
+.mob-nav{display:none;position:fixed;top:65px;left:0;right:0;background:rgba(10,10,10,0.98);z-index:999;padding:18px;border-bottom:1px solid rgba(255,140,0,0.18);flex-direction:column;gap:4px}
+.mob-nav.open{display:flex}
+.mob-nav a{color:rgba(255,255,255,0.75);text-decoration:none;padding:11px 14px;border-radius:9px;transition:all 0.2s;font-size:14px}
+.mob-nav a:hover{background:rgba(255,140,0,0.09);color:#ff8c00}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:block}.cont-wrap{grid-template-columns:1fr}.ft-grid{grid-template-columns:1fr;gap:28px}.hero-stats{gap:22px}.road-wrap{display:none}}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#0a0a0a}::-webkit-scrollbar-thumb{background:#ff8c00;border-radius:3px}
+</style>
+</head>
+<body id="myPage">
+<textarea id="myText" style="display:none">Welcome to VK Cabs Maharashtra. Your premium car rental service.</textarea>
+<div id="particles-bg"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar-vk" id="mainNav">
+  <a href="#" class="nav-logo">VK<span>CABS</span></a>
+  <div class="nav-links">
+    <a href="#"><i class="fa fa-home"></i> Home</a>
+    <a href="#team">About</a>
+    <a href="#work">Offers</a>
+    <a href="#pricing">Fleet</a>
+    <a href="#contact">Contact</a>
+    <a href="{% url 'driverhome' %}" class="nav-btn"><i class="fa fa-car"></i> Driver</a>
+    <a href="{% url 'riderhome' %}" class="nav-btn"><i class="fa fa-users"></i> Rider</a>
+  </div>
+  <button class="hamburger" onclick="toggleMob()"><i class="fa fa-bars"></i></button>
+</nav>
+<div class="mob-nav" id="mobNav">
+  <a href="#">🏠 Home</a>
+  <a href="#team">ℹ️ About</a>
+  <a href="#work">🎁 Offers</a>
+  <a href="#pricing">🚗 Fleet</a>
+  <a href="#contact">📞 Contact</a>
+  <a href="{% url 'driverhome' %}">🚙 Driver Portal</a>
+  <a href="{% url 'riderhome' %}">👥 Rider Portal</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🏆 Maharashtra's #1 Premium Cab Service</div>
+    <h1 class="hero-title">VK MAHARASHTRA</h1>
+    <p class="hero-sub">Drive in Style. Arrive in Comfort. Travel Smart.<br>Your journey begins with a single click.</p>
+    <div class="hero-btns">
+      <a href="javascript:void(0)" onclick="document.getElementById('startModal').classList.add('active')" class="btn-prim">🚗 Get Started Now</a>
+      <a href="#pricing" class="btn-out">View Fleet &amp; Pricing</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">50K+</div><div class="stat-lbl">Happy Riders</div></div>
+      <div><div class="stat-num">500+</div><div class="stat-lbl">Cars Available</div></div>
+      <div><div class="stat-num">24/7</div><div class="stat-lbl">Support</div></div>
+      <div><div class="stat-num">4.8★</div><div class="stat-lbl">Rating</div></div>
+    </div>
+  </div>
+  <div class="road-wrap">
+    <div class="road"></div>
+    <div class="road-dashes" id="rdashes"></div>
+    <div class="acar" style="animation-delay:0s">🚗</div>
+    <div class="acar" style="animation-delay:6s;font-size:32px">🚕</div>
+    <div class="acar" style="animation-delay:11s;font-size:44px">🚙</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="team">
+  <div class="sec-hd reveal">
+    <div class="sec-tag">Why Choose Us</div>
+    <h2 class="sec-title">VK Cabs Advantage</h2>
+    <p class="sec-desc">Reach your destination with comfort, speed, and safety across Maharashtra</p>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card reveal d1">
+      <div class="feat-icon"><i class="material-icons">navigation</i></div>
+      <h3>Speed</h3>
+      <p>We try our best to reach you at your destination in minimum time. Our team constantly works to show you the shortest and fastest path.</p>
+    </div>
+    <div class="feat-card reveal d2">
+      <div class="feat-icon"><i class="fa fa-inr"></i></div>
+      <h3>Economic</h3>
+      <p>We ensure the minimum rate for your ride. Our Flexi Fare algorithms allow us to control the price from exponential growth even during high demand.</p>
+    </div>
+    <div class="feat-card reveal d3">
+      <div class="feat-icon"><i class="fa fa-taxi"></i></div>
+      <h3>Comfort</h3>
+      <p>All of our cabs are well equipped with media and fully air conditioned. We will provide you our best trained Chauffeur.</p>
+    </div>
+    <div class="feat-card reveal">
+      <div class="feat-icon"><i class="fa fa-heart"></i></div>
+      <h3>Safety</h3>
+      <p>Your safety is our utmost concern. All of your rides are well tracked and our 24x7 emergency support is always in your service.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section id="work">
+  <div class="sec-hd reveal">
+    <div class="sec-tag">Exclusive Deals</div>
+    <h2 class="sec-title">Our Offers*</h2>
+    <p class="sec-desc">Only one offer is valid at a time. No two offers can be clubbed together.</p>
+  </div>
+  <div class="offer-grid">
+    <div class="offer-card reveal d1">
+      <span class="offer-ic"><i class="fa fa-share"></i></span>
+      <div class="offer-badge">Offer 1</div>
+      <h3>Share &amp; Earn</h3>
+      <p>Invite your friends and earn <strong style="color:#ff8c00">₹100</strong> on their first VK CABS ride.</p>
+    </div>
+    <div class="offer-card reveal d2">
+      <span class="offer-ic"><i class="fa fa-amazon"></i></span>
+      <div class="offer-badge">Offer 2</div>
+      <h3>AmazonPay Cashback</h3>
+      <p><strong style="color:#ff8c00">20% cashback</strong> on your first five VK CABS rides, up to a maximum of ₹100.</p>
+    </div>
+    <div class="offer-card reveal d3">
+      <span class="offer-ic"><i class="fa fa-fire"></i></span>
+      <div class="offer-badge">Offer 3</div>
+      <h3>Diwali Bonanza</h3>
+      <p><strong style="color:#ff8c00">50% off</strong> on every VK CABS premium ride up to ₹200. Valid 1st–10th November.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET & PRICING -->
+<section id="pricing">
+  <div class="sec-hd reveal">
+    <div class="sec-tag">Our Fleet</div>
+    <h2 class="sec-title">PRICING</h2>
+    <p class="sec-desc">Choose a pricing plan that fits your needs.</p>
+  </div>
+  <div class="fleet-grid">
+    <!-- ECONOMIC -->
+    <div class="fleet-card reveal d1">
+      <div class="fhdr"><h3>Economic</h3><div class="ftype">Hatchback / Sedan</div></div>
+      <img src="{% static 'images/car1.png' %}" alt="Economic Car" class="car-img"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="car-ph" style="display:none"><i class="fa fa-car"></i></div>
+      <div class="fbody">
+        <div class="fprice"><span class="pamt">₹7</span><span class="punit">/ km</span></div>
+        <ul class="ffeat">
+          <li><i class="fa fa-users"></i> 4 Seater</li>
+          <li><i class="fa fa-snowflake-o"></i> Air Conditioned</li>
+          <li><i class="fa fa-suitcase"></i> 2 Luggage bags</li>
+          <li><i class="fa fa-times" style="color:#ff4444"></i> No Media System</li>
+        </ul>
+        <a href="javascript:void(0)" onclick="document.getElementById('startModal').classList.add('active')" class="fcta out">Book Now</a>
+      </div>
+    </div>
+    <!-- PREMIUM -->
+    <div class="fleet-card feat reveal d2">
+      <div class="pop-badge">⭐ Most Popular</div>
+      <div class="fhdr"><h3>Premium</h3><div class="ftype">Sedan / Executive</div></div>
+      <img src="{% static 'images/car2.png' %}" alt="Premium Car" class="car-img"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="car-ph" style="display:none"><i class="fa fa-car"></i></div>
+      <div class="fbody">
+        <div class="fprice"><span class="pamt">₹9</span><span class="punit">/ km</span></div>
+        <ul class="ffeat">
+          <li><i class="fa fa-users"></i> 4 Seater</li>
+          <li><i class="fa fa-snowflake-o"></i> Air Conditioned</li>
+          <li><i class="fa fa-suitcase"></i> 4 Luggage bags</li>
+          <li><i class="fa fa-music"></i> Media &amp; Wifi available</li>
+        </ul>
+        <a href="javascript:void(0)" onclick="document.getElementById('startModal').classList.add('active')" class="fcta">Book Now</a>
+      </div>
+    </div>
+    <!-- SUV -->
+    <div class="fleet-card reveal d3">
+      <div class="fhdr"><h3>SUV</h3><div class="ftype">SUV / MUV</div></div>
+      <img src="{% static 'images/car3.png' %}" alt="SUV Car" class="car-img"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="car-ph" style="display:none"><i class="fa fa-car"></i></div>
+      <div class="fbody">
+        <div class="fprice"><span class="pamt">₹10</span><span class="punit">/ km</span></div>
+        <ul class="ffeat">
+          <li><i class="fa fa-users"></i> 6 Seater</li>
+          <li><i class="fa fa-snowflake-o"></i> Air Conditioned</li>
+          <li><i class="fa fa-suitcase"></i> 6 Luggage bags</li>
+          <li><i class="fa fa-music"></i> Media &amp; Wifi available</li>
+        </ul>
+        <a href="javascript:void(0)" onclick="document.getElementById('startModal').classList.add('active')" class="fcta out">Book Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-hd reveal">
+    <div class="sec-tag">Get In Touch</div>
+    <h2 class="sec-title">Contact Us</h2>
+  </div>
+  <div class="cont-wrap">
+    <div class="reveal">
+      <h2 class="cont-info" style="font-family:'Orbitron',sans-serif;font-size:26px;color:#ff8c00;margin-bottom:16px">We're here 24/7</h2>
+      <p style="color:rgba(255,255,255,0.55);font-size:14px;line-height:1.8;margin-bottom:26px">Have a question or need assistance? Our team is always ready to help.</p>
+      <div class="c-item">
+        <div class="c-ic"><i class="fa fa-map-marker"></i></div>
+        <div class="c-txt"><strong>Address</strong>MAHARASHTRA, India</div>
+      </div>
+      <div class="c-item">
+        <div class="c-ic"><i class="fa fa-phone"></i></div>
+        <div class="c-txt"><strong>Phone</strong>+91 9307360426</div>
+      </div>
+      <div class="c-item">
+        <div class="c-ic"><i class="fa fa-envelope"></i></div>
+        <div class="c-txt"><strong>Email</strong>help@vkcabs.in</div>
+      </div>
+      <div class="c-item">
+        <div class="c-ic"><i class="fa fa-clock-o"></i></div>
+        <div class="c-txt"><strong>Support</strong>24×7, 365 days</div>
+      </div>
+    </div>
+    <div class="cform reveal">
+      <form target="_blank">
+        <div class="fg"><label>Name</label><input type="text" name="Name" placeholder="Your full name" required></div>
+        <div class="fg"><label>Email</label><input type="email" name="Email" placeholder="your@email.com" required></div>
+        <div class="fg"><label>Message</label><textarea name="Message" placeholder="Your message..." required></textarea></div>
+        <div class="fg"><label class="chk-lbl"><input type="checkbox" name="Like" checked> I Like it!</label></div>
+        <button type="submit" class="btn-prim" style="width:100%;border:none;font-size:14px">Send Message 🚀</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <span class="ft-logo">VK CABS</span>
+      <p>Maharashtra's most trusted cab service. We take you places safely, comfortably, and affordably.</p>
+      <div class="soc-links">
+        <a href="javascript:void(0)" class="soc-btn"><i class="fa fa-facebook"></i></a>
+        <a href="javascript:void(0)" class="soc-btn"><i class="fa fa-twitter"></i></a>
+        <a href="https://www.bing.com/ck/a?!&&p=5307fd3cf6d4bcbcJmltdHM9MTcwODkwNTYwMCZpZ3VpZD0yZTIxMzZmMy0yZDc1LTYyNzAtMmZmZS0yNTM1MmMxMTYzN2ImaW5zaWQ9NTIzNw&ptn=3&ver=2&hsh=3&fclid=2e2136f3-2d75-6270-2ffe-25352c11637b&psq=cab+instagram&u=a1aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS9fY2FiX29mZmljaWFsLw&ntb=1" class="soc-btn"><i class="fa fa-instagram"></i></a>
+        <a href="javascript:void(0)" class="soc-btn"><i class="fa fa-linkedin"></i></a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#team">About Us</a></li>
+        <li><a href="#work">Offers</a></li>
+        <li><a href="#pricing">Fleet</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Portals</h4>
+      <ul>
+        <li><a href="{% url 'riderhome' %}">Rider Portal</a></li>
+        <li><a href="{% url 'driverhome' %}">Driver Portal</a></li>
+        <li><a href="{% url 'login' %}">Login</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-btm">
+    <p>© 2024 VK Cabs Maharashtra. All rights reserved.</p>
+    <a href="#myPage" class="backtop"><i class="fa fa-chevron-up"></i></a>
+  </div>
+</footer>
+
+<!-- GET STARTED MODAL -->
+<div id="startModal" class="modal-vk" onclick="if(event.target===this)this.classList.remove('active')">
+  <div class="modal-box">
+    <div class="mhdr">
+      <button class="mclose" onclick="document.getElementById('startModal').classList.remove('active')">✕</button>
+      <h1>VK CABS</h1>
+      <p>We drive you to utmost comfort! 😊</p>
+    </div>
+    <div class="mbody">
+      <a href="{% url 'driverhome' %}" class="mrole">
+        <div class="mric"><i class="fa fa-car"></i></div>
+        <div class="mri"><h3>Driver</h3><p>Register your car and start earning today</p></div>
+        <i class="fa fa-chevron-right" style="margin-left:auto;color:rgba(255,255,255,0.25)"></i>
+      </a>
+      <a href="{% url 'riderhome' %}" class="mrole">
+        <div class="mric"><i class="fa fa-users"></i></div>
+        <div class="mri"><h3>Rider</h3><p>Book a ride and explore Maharashtra</p></div>
+        <i class="fa fa-chevron-right" style="margin-left:auto;color:rgba(255,255,255,0.25)"></i>
+      </a>
+    </div>
+    <div class="mftr"><p>VK MAHARASHTRA — Safe &amp; Reliable</p></div>
+  </div>
+</div>
+
+<script>
+// Particles
+(function(){var bg=document.getElementById('particles-bg');for(var i=0;i<18;i++){var p=document.createElement('div');p.className='particle';var s=Math.random()*38+9;p.style.cssText='width:'+s+'px;height:'+s+'px;left:'+Math.random()*100+'%;animation-duration:'+(Math.random()*15+9)+'s;animation-delay:'+(Math.random()*10)+'s;';bg.appendChild(p);}})();
+// Road dashes
+(function(){var t=document.getElementById('rdashes');if(!t)return;for(var i=0;i<30;i++){var d=document.createElement('div');d.className='dash';t.appendChild(d);}})();
+// Navbar scroll
+window.addEventListener('scroll',function(){var n=document.getElementById('mainNav');if(window.scrollY>50)n.classList.add('scrolled');else n.classList.remove('scrolled');});
+// Reveal
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+// Mobile nav
+function toggleMob(){document.getElementById('mobNav').classList.toggle('open');}
+document.querySelectorAll('.mob-nav a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('mobNav').classList.remove('open');});});
+// Speech (original feature)
+window.onload=function(){speak();};
+function checkCompatibilty(){if(!('speechSynthesis' in window)){console.log('Speech not supported');}}
+checkCompatibilty();
+var myText=document.getElementById('myText');
+function speak(){if('speechSynthesis' in window&&myText){var msg=new SpeechSynthesisUtterance();msg.text=myText.value;window.speechSynthesis.speak(msg);}}
+// Original nav functions (kept for compatibility)
+function w3_open(){var x=document.getElementById("mySidebar");if(x){x.style.width="300px";x.style.paddingTop="10%";x.style.display="block";}}
+function w3_close(){var x=document.getElementById("mySidebar");if(x)x.style.display="none";}
+function openNav(){var x=document.getElementById("navDemo");if(x){if(x.className.indexOf("w3-show")==-1)x.className+=" w3-show";else x.className=x.className.replace(" w3-show","");}}
+</script>
+</body>
+</html>

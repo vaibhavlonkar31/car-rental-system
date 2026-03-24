@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+{% block content %}
+<html>
+<title>Book a Ride - VK Cabs</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-orange.css">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;background:#0a0a0a;min-height:100vh;display:flex}
+.split{display:flex;width:100%;min-height:100vh}
+.left{width:320px;background:linear-gradient(175deg,#1a0a00,#0a0a0a);border-right:1px solid rgba(255,140,0,0.2);display:flex;flex-direction:column;align-items:center;padding:50px 30px;position:relative;flex-shrink:0}
+.left::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#ff8c00,#ff4500)}
+.logo-txt{font-family:'Orbitron',sans-serif;font-size:26px;color:#ff8c00;margin-bottom:5px;text-align:center}
+.logo-sub{font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:3px;text-transform:uppercase;text-align:center;margin-bottom:40px}
+.user-ic{width:70px;height:70px;border-radius:50%;background:rgba(255,140,0,0.15);border:2px solid rgba(255,140,0,0.4);display:flex;align-items:center;justify-content:center;font-size:28px;color:#ff8c00;margin-bottom:15px}
+.welcome-msg{color:rgba(255,255,255,0.7);font-size:14px;text-align:center;margin-bottom:35px}
+.nav-menu{width:100%;display:flex;flex-direction:column;gap:8px}
+.nav-item{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:13px;text-decoration:none;color:rgba(255,255,255,0.65);font-size:14px;font-weight:500;transition:all 0.3s;border:1px solid transparent}
+.nav-item:hover,.nav-item.active{background:rgba(255,140,0,0.1);border-color:rgba(255,140,0,0.3);color:#fff;text-decoration:none}
+.nav-item .fa{width:18px;color:#ff8c00;font-size:16px}
+.nav-item.logout:hover{background:rgba(255,60,60,0.1);border-color:rgba(255,60,60,0.3)}
+.right{flex:1;display:flex;align-items:center;justify-content:center;padding:50px;background:#0f0f0f}
+.form-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,140,0,0.2);border-radius:22px;padding:45px;max-width:480px;width:100%;animation:slideIn 0.5s ease forwards}
+@keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.form-card h2{font-family:'Orbitron',sans-serif;font-size:24px;color:#ff8c00;margin-bottom:8px;text-align:center}
+.form-card .sub{color:rgba(255,255,255,0.4);font-size:13px;text-align:center;margin-bottom:30px}
+.loc-icon{text-align:center;font-size:50px;margin-bottom:25px}
+input,select{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,140,0,0.2);border-radius:11px;padding:13px 15px;color:#fff;font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:all 0.3s;margin-bottom:14px}
+input:focus,select:focus{border-color:#ff8c00;background:rgba(255,140,0,0.06);box-shadow:0 0 18px rgba(255,140,0,0.1)}
+label{color:rgba(255,255,255,0.55);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:6px}
+p{color:rgba(255,255,255,0.55);font-size:13px;margin-bottom:12px}
+p label{color:rgba(255,255,255,0.55);text-transform:none;letter-spacing:0;font-weight:400}
+.submit-btn{width:100%;background:linear-gradient(135deg,#ff8c00,#ff4500);border:none;color:#fff;padding:15px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:all 0.3s;margin-top:5px;letter-spacing:1px}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,140,0,0.4)}
+@media(max-width:640px){.split{flex-direction:column}.left{width:100%;padding:25px 18px}.right{padding:25px 18px}}
+</style>
+<body>
+<div class="split">
+{% if user.is_authenticated %}
+<div class="left">
+  <div class="logo-txt">VK CABS</div>
+  <div class="logo-sub">Rider Portal</div>
+  <div class="user-ic"><i class="fa fa-user"></i></div>
+  <div class="welcome-msg">Welcome,<br><strong style="color:#ff8c00">{{user.username}}</strong></div>
+  <div class="nav-menu">
+    <a href="{% url 'riderhome' %}" class="nav-item"><i class="fa fa-home"></i> Home</a>
+    <a href="{% url 'tripdetails' %}" class="nav-item active"><i class="fa fa-taxi"></i> Ride Now</a>
+    <a href="{% url 'ridertripdetails' %}" class="nav-item"><i class="fa fa-history"></i> Your Rides</a>
+    <a href="{% url 'logout' %}" class="nav-item logout"><i class="fa fa-sign-out"></i> Logout</a>
+  </div>
+</div>
+<div class="right">
+  <div class="form-card">
+    <div class="loc-icon">📍</div>
+    <h2>Plan Your Ride</h2>
+    <p class="sub">Enter your locations to get the fare estimate</p>
+    <form method="post">{% csrf_token %}
+      {{ form.as_p }}
+      <input class="submit-btn" type="submit" value="Check Fare 🚗">
+    </form>
+  </div>
+</div>
+{% else %}
+<div class="left">
+  <div class="logo-txt">VK CABS</div>
+  <div class="logo-sub">Rider Portal</div>
+  <div style="font-size:55px;margin:20px 0">👥</div>
+  <div class="nav-menu">
+    <a href="{% url 'riderhome' %}" class="nav-item"><i class="fa fa-home"></i> Home</a>
+    <a href="{% url 'login' %}" class="nav-item"><i class="fa fa-sign-in"></i> Login as Rider</a>
+    <a href="{% url 'ridersignup' %}" class="nav-item"><i class="fa fa-user-plus"></i> Sign up as Rider</a>
+  </div>
+</div>
+<div class="right">
+  <div class="form-card" style="text-align:center">
+    <div class="loc-icon">🔐</div>
+    <h2>Login Required</h2>
+    <p class="sub">Please login to book a ride and explore Maharashtra</p>
+    <a href="{% url 'login' %}" class="submit-btn" style="display:block;text-decoration:none;text-align:center">Login to Continue</a>
+  </div>
+</div>
+{% endif %}
+</div>
+</body>
+{% endblock %}

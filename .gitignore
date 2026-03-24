@@ -1,0 +1,13 @@
+﻿.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+db.sqlite3
+.env
+*.log
+accounts/static/admin/
+accounts/static/notify/
+staticfiles/
+media/
